@@ -12,7 +12,8 @@ When you type `/wrap` or say **"let's wrap up"**, Claude:
 2. **Checks the claims against the files.** It confirms that the work the session says it did actually landed. Anything it can't confirm is written down as unconfirmed, not as done.
 3. **Saves the session.** Progress and decisions, with the reason behind them, go where your project keeps its records. It adds to what's there and never rewrites earlier entries.
 4. **Turns follow-ups into tasks** and cleans up loose ends, like leftover test files or background jobs.
-5. **Hands you the first message for the next session**: a short prompt you paste into a fresh session.
+5. **Gets a second pair of eyes.** A fresh helper that never saw the session reads the changed files against your project's rules and reports what's off, without changing anything. Claude fixes what it finds before reporting. (If your project has its own checker, `/wrap` uses that.)
+6. **Hands you the first message for the next session**: a short prompt you paste into a fresh session.
 
 ### Example ending
 
@@ -54,7 +55,7 @@ It works best when the session runs inside a project folder, so there are real f
 
 ## Why it checks the files
 
-AI sessions sometimes report work as finished when it never landed, and the next session trusts whatever the handoff note says. A wrong "done" copied into the notes gets carried forward as fact. The end of the session is the cheapest moment to catch it.
+AI sessions sometimes report work as finished when it never landed, and the next session trusts whatever the handoff note says. A wrong "done" copied into the notes gets carried forward as fact. The end of the session is the cheapest moment to catch it. And a session checking its own work tends to see what it expects to see, so the last check comes from a helper that starts cold.
 
 ## Credits
 

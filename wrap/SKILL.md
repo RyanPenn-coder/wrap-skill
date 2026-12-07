@@ -29,18 +29,32 @@ The reason: AI sessions sometimes report work as finished that never landed, and
 - Read a file again right before writing to it. Another session, agent or teammate may have written to it minutes ago, and a write based on an old read erases their work.
 - Check the date with `date` before logging. A session that ran past midnight belongs under the new day.
 - Record decisions with their reason, not only the outcome. The reason is what stops the next session from reopening them.
+- Did this session create a note or change a fact (a price, a status, a role)? Update the note that owns that fact and the folder's front page (its README or index), so the two never disagree.
 - If the project has no place for notes, don't invent a folder structure. Put the handoff in the final message and ask once whether the user wants a notes file for this project.
+- In Cowork, save to the folder the user connected for the task, not to a scratch area that disappears when the task ends.
 
 ## 5. Follow-ups and loose ends
 
 - Every follow-up, parked idea or next step goes into the project's task list if it has one. A follow-up that lives only in chat gets forgotten.
+- Check the knock-on effects: for each thing finished this session, ask whether another task was waiting on it or is changed by it, and update that task too. Finished work often settles a task that lives somewhere else, and nobody notices for weeks.
+- If the task list keeps the same status in two places (an overview table and a file per task), update both or, better, keep the status in one place only and build the overview from it.
 - Finish or clean up what the session started: temporary test files, background processes, drafts. If something has to stay unfinished, name it in the report.
 - In a git repository, say what is uncommitted. Commit only if the project's rules or the user ask for it.
 
-## 6. Report, then the prompt for the next session
+## 6. A fresh-eyes check, then fix
+
+If this session changed files, get them checked by someone who wasn't here before you report. The session is checking its own work in the steps above, and a worker sees what it expects to see.
+
+- If the project has its own checker skill or command (its rules file will name it), run that.
+- Otherwise start a fresh sub-agent (in Claude Code, the Agent tool) that has not seen this chat. Give it only the project's rules file and the list of files this session changed, and ask it to read those files and report, without changing anything, what breaks the rules, what looks unfinished, and any follow-up named in the notes that has no task. Don't tell it the story of the session; starting cold is the point.
+- Fix every real finding. If you think one is a false alarm, say why in the report. If you fixed anything, check once more, then stop; whatever is still open goes in the report.
+- No sub-agents available (a plain chat) or nothing changed: skip this step.
+
+## 7. Report, then the prompt for the next session
 
 Keep the report short and in plain words:
 - what was checked and saved, and where
+- what the fresh-eyes check found and what was fixed
 - anything that couldn't be confirmed
 - what is still open, and where it is tracked
 - anything that needs the user: a decision, a test, a file to bring
