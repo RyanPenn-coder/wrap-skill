@@ -48,13 +48,15 @@ If this session changed files, get them checked by someone who wasn't here befor
 - If the project has its own checker skill or command (its rules file will name it), run that.
 - Otherwise start a fresh sub-agent (in Claude Code, the Agent tool) that has not seen this chat. Give it only the project's rules file and the list of files this session changed, and ask it to read those files and report, without changing anything, what breaks the rules, what looks unfinished, and any follow-up named in the notes that has no task. Don't tell it the story of the session; starting cold is the point.
 - Fix every real finding. If you think one is a false alarm, say why in the report. If you fixed anything, check once more, then stop; whatever is still open goes in the report.
+- The checker's own report usually lands inside a collapsed step in the chat where the user won't see it, so its verdict opens your report (step 7).
 - No sub-agents available (a plain chat) or nothing changed: skip this step.
 
 ## 7. Report, then the prompt for the next session
 
+Open the report with the check's line, in bold, before anything else, always this shape: `**Check:** PASS`, `**Check:** found 3 → all fixed, second check PASS`, `**Check:** found 3 → fixed; second check found 2 → fixed (not rechecked)`, `**Check:** found 3 → 2 fixed, 1 still open`, or `**Check:** skipped (reason)`. Under it, one short bullet per thing it caught: what was wrong, what was done.
+
 Keep the report short and in plain words:
 - what was checked and saved, and where
-- what the fresh-eyes check found and what was fixed
 - anything that couldn't be confirmed
 - what is still open, and where it is tracked
 - anything that needs the user: a decision, a test, a file to bring
