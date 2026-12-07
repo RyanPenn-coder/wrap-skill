@@ -36,7 +36,8 @@ The reason: AI sessions sometimes report work as finished that never landed, and
 ## 5. Follow-ups and loose ends
 
 - Every follow-up, parked idea or next step goes into the project's task list if it has one. A follow-up that lives only in chat gets forgotten.
-- Check the knock-on effects: for each thing finished this session, ask whether another task was waiting on it or is changed by it, and update that task too. Finished work often settles a task that lives somewhere else, and nobody notices for weeks.
+- Check the knock-on effects: for each thing finished this session, ask whether another task was waiting on it or is changed by it, and update that task too. Finished work often settles a task that lives somewhere else, and nobody notices for weeks. Search by the work itself (the tool, person or product), not only by the task you started from.
+- Check decisions too: if this session decided to stop, pause or replace something (a project, a tool, an agent), close or update every open task that decision makes pointless. Write a pause said only in chat down first. Tasks killed by a decision sit open for weeks, because no finished work points at them.
 - If the task list keeps the same status in two places (an overview table and a file per task), update both or, better, keep the status in one place only and build the overview from it.
 - Finish or clean up what the session started: temporary test files, background processes, drafts. If something has to stay unfinished, name it in the report.
 - In a git repository, say what is uncommitted. Commit only if the project's rules or the user ask for it.
